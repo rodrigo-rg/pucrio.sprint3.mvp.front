@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <title>MVP</title>
+</head>
+
+<body>
+     <!-- Cabeçalho de informações do sistema -->
+    <header>
+        <div class="title">
+            <h1>MVP</h1>
+            <h2>App para registro da evolução nos treinos de musculação</h2>
+        </div>
+    </header>
+
+    <!-- Opções para adicionar uma nova anotação -->
+    <section class="newItem card">
+        <div class="form-row">
+            <div style="flex:1; display:flex; flex-direction:column;">
+                <h3 class="tituloOperacao">Nova Anotação</h3>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items: flex-end;">
+                <div style="display:flex; gap:10px;">
+                    <button onclick="novaAnotacao()" class="addBtn">Adicionar</button>
+                    <button onclick="atualizaAnotacao()" class="updBtn">Salvar</button>
+                    <button onclick="clnForm()" class="clnBtn">Limpar</button>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="anotacaoId">
+        <div class="form-row">
+            <div style="flex:1; display:flex; flex-direction:column;">
+                <label for="newExercicioNome">Nome do Exercício</label>
+                <input type="text" required maxlength="50" id="newExercicioNome">
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column;">
+                <label for="newDataExecucao">Data (dd/mm/aaaa)</label>
+                <input type="date" required id="newDataExecucao" pattern="\d{2}/\d{2}/\d{4}" placeholder="dd/mm/aaaa">
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column;">
+                <label for="newComentario">Comentário</label>
+                <input type="text" maxlength="100" id="newComentario">
+            </div>
+        </div>
+        <div class="form-row">
+            <div style="flex:1; display:flex; flex-direction:column;">
+                <label for="newSerie">Série</label>
+                <input type="number" min="1" max="5" required id="newSerie">
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column;">
+                <label for="newRepeticoes">Repetições</label>
+                <input type="number" min="1" max="20" required id="newRepeticoes">
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column;">
+                <label for="newCarga">Carga (kg)</label>
+                <input type="number" min="0" max="300" required id="newCarga">
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabela com anotações existentes -->
+    <section class="items">
+        <table id="myTable">
+            <tr>
+                <th>Exercicio</th>
+                <th>Data</th>
+                <th>Serie</th>
+                <th>Repetições</th>
+                <th>Carga</th>
+                <th>Comentário</th>
+                <th class="loadBtn"><img src="img/load.png" width="15px" height="15px"></th>
+                <th class="delBtn"><img src="img/del.png" width="15px" height="15px"></th>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <!-- Citação de uma frase do Chuck Norris -->
+        <div class="chuckNorris">
+            <img src="img/chucknorris.png" alt="Chuck Norris" width="25%" height="25%"><br/>
+            <span id="chuckNorrisQuote" style="font-style: italic;"></span><br/>
+            <button onclick="getChuckNorrisQuote()" class="carousel-btn">&#8635;</button>
+            <br/><br/><br/>
+        </div>
+        </div>
+    </section>
+
+    <script src="scripts.js"></script>
+</body>
+
+</html>
